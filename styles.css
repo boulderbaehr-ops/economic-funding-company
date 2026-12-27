@@ -17,4 +17,4 @@ img[src$="caribbean-clean.png"],img[src$="chile-clean.png"],img[src$="germany-cl
 
 .rotation-controls{margin:0 0 25px}.rotation-controls button[aria-pressed="true"]{background:#d5b260;color:#092940;border-color:#d5b260}
 
-header .brand img{width:124px;height:92px}header .brand{gap:8px}@media(max-width:1050px){header .brand img{width:92px;height:74px}}@media(max-width:760px){header .brand img{width:86px;height:68px}}@media(max-width:355px){header .brand img{width:70px;height:58px}header .brand{gap:4px}}
+header .brand img{width:116px;height:88px}header .brand{gap:8px}@media(max-width:1050px){header .brand img{width:92px;height:74px}}@media(max-width:760px){header .brand img{width:82px;height:66px}}@media(max-width:355px){header .brand img{width:70px;height:58px}header .brand{gap:4px}}

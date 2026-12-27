@@ -8,53 +8,29 @@ const form = document.getElementById('inquiry-form');
 if (form) {
   const fields = form.elements;
   const status = document.getElementById('form-status');
-  const button = form.querySelector('button[type="submit"]');
+  let reminder;
   const entity = new URLSearchParams(location.search).get('entity');
   if (members.some(member => member[0] === entity)) fields.entity.value = entity;
 
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (button.disabled || fields._honey.value) return;
-    for (const field of [fields.name, fields.email, fields.message]) {
-      field.value = field.value.trim();
-    }
-    if (!form.reportValidity()) return;
-
-    const selected = fields.entity.value;
-    const member = members.find(item => item[0] === selected);
-    if (!member && selected !== 'efc') {
-      status.textContent = 'Please select Economic Funding Company or a listed member.';
+  form.addEventListener('submit', event => {
+    for (const field of [fields.name, fields.email, fields.message]) field.value = field.value.trim();
+    const member = members.find(item => item[0] === fields.entity.value);
+    if (fields._honey.value || !form.reportValidity() || (!member && fields.entity.value !== 'efc')) {
+      event.preventDefault();
+      status.textContent = 'Please check the required fields and selected company.';
       return;
     }
-    const data = new FormData(form);
-    data.set('region', member ? member[1] : 'EFC');
-    data.set('entity', member ? member[2] : 'Economic Funding Company™');
-    data.set('_subject', 'EFC Website Inquiry | ' + data.get('region'));
-
-    button.disabled = true;
-    status.textContent = 'Submitting your inquiry…';
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-    try {
-      const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-        signal: controller.signal
-      });
-      const result = await response.json();
-      if (!response.ok || ![true, 'true'].includes(result.success) ||
-          /activat|confirm your email/i.test(result.message || '')) {
-        throw new Error('Submission not confirmed');
-      }
-      form.reset();
-      fields.entity.value = selected;
-      status.textContent = 'Thank you. Your inquiry has been submitted to Economic Funding Company™.';
-    } catch {
-      status.textContent = 'We could not confirm your submission. Please try again or email Contact@EconomicFunding.org.';
-    } finally {
-      clearTimeout(timeout);
-      button.disabled = false;
-    }
+    fields.region.value = member ? member[1] : 'EFC';
+    fields._subject.value = 'EFC Website Inquiry | ' + fields.region.value;
+    status.textContent = 'Complete the FormSubmit spam check if prompted.';
+    clearTimeout(reminder);
+    reminder = setTimeout(() => {
+      status.textContent = 'No confirmation here yet. Check for a FormSubmit tab or a confirmation email before trying again.';
+    }, 30000);
   });
+  form.addEventListener('formdata', event => {
+    const member = members.find(item => item[0] === fields.entity.value);
+    event.formData.set('entity', member ? member[2] : 'Economic Funding Company™');
+  });
+  window.addEventListener('pageshow', () => { clearTimeout(reminder); status.textContent = ''; });
 }

@@ -4,9 +4,9 @@ The redesign-review branch stores the updated website. It is not published. GitH
 
 Static HTML, CSS, JavaScript and local assets; no build required. Open index.html locally or serve this folder. Relative paths support GitHub Pages. No ChatGPT account is required to run these files.
 
-Includes 15 member jurisdictions, economic objectives, projects underway, map and member tour. Contact details remain placeholders; inquiries download locally and are not sent.
+Includes 15 member jurisdictions, economic objectives, projects underway, map and member tour. On contact-form-integration, all inquiries go through FormSubmit to Contact@EconomicFunding.org. The chosen member identifies the inquiry, not its destination.
 
-Before publication: confirm member details, provide contact addresses, and finish five standalone logo exports. Caribbean, Chile, Germany, Netherlands and Philippines currently use supplied artwork with a CSS crop hiding the AI badge; source PNGs still contain that badge. The Netherlands white flag stripe needs correction.
+Before publication: confirm member details, activate FormSubmit from the EFC inbox after a synthetic submission over HTTP(S) and verify a second synthetic inquiry arrives, and finish five standalone logo exports. Caribbean, Chile, Germany, Netherlands and Philippines currently use supplied artwork with a CSS crop hiding the AI badge; source PNGs still contain that badge. The Netherlands white flag stripe needs correction.
 
 Once the owner approves, merge the review into main to publish using the existing GitHub Pages configuration. A custom domain can be connected later.
 

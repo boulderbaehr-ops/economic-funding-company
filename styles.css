@@ -18,3 +18,38 @@ img[src$="caribbean-clean.png"],img[src$="chile-clean.png"],img[src$="germany-cl
 .rotation-controls{margin:0 0 25px}.rotation-controls button[aria-pressed="true"]{background:#d5b260;color:#092940;border-color:#d5b260}
 
 header .brand img{width:116px;height:88px}header .brand{gap:8px}@media(max-width:1050px){header .brand img{width:92px;height:74px}}@media(max-width:760px){header .brand img{width:82px;height:66px}}@media(max-width:355px){header .brand img{width:70px;height:58px}header .brand{gap:4px}}
+/* Language selector and RTL layout */
+body{overflow-wrap:anywhere}h1,h2,h3{hyphens:auto}header{gap:16px}header nav{margin-inline-start:auto;gap:20px}header .brand{flex-shrink:0;direction:ltr}header .brand img{flex-shrink:0}
+#language{width:auto;margin:0;color:var(--navy);border:1px solid var(--line);background:white;font-weight:600;font-size:14px;padding:10px;border-radius:4px;cursor:pointer;direction:ltr}
+#language:focus-visible{outline:3px solid var(--gold)}
+header nav a{white-space:nowrap}
+.eyebrow{text-transform:uppercase}
+.rotation-controls{direction:ltr;flex-wrap:wrap;gap:8px}
+#member-title,.funding-number strong{direction:ltr;unicode-bidi:isolate}
+.map{direction:ltr}.map-caption{direction:inherit}
+[dir=rtl] :is(h1,h2,h3,em,span,a,p,label,button){letter-spacing:normal}
+[dir=rtl] em{font-style:normal}
+[dir=rtl] .image-caption{right:30px;left:auto}
+[dir=rtl] .funding-number{border-right:none;padding-right:0}
+[dir=rtl] #member-title{text-align:right}
+[dir=rtl] input[type=email]{direction:ltr}
+
+@media(max-width:1160px){header{height:88px;padding:0 4%}header .brand img{width:84px;height:72px}#language{margin-inline-start:auto}.menu-toggle{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--navy);font-size:15px;padding:8px}header nav{display:none;position:absolute;inset:88px 0 auto 0;padding:25px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}nav.open{display:flex}}
+@media(max-width:610px){header{gap:5px;padding:0 10px}header .brand{gap:0}header .brand img{width:66px}header .brand>span,header .brand>span>span{font-size:9px}.menu-toggle{font-size:0;gap:0;padding:6px}.menu-toggle span{font-size:20px}#language{font-size:13px;padding:8px 4px;max-width:100px}.rotation-controls button{padding:4px;min-width:32px}#rotate-members{max-width:46%}.hero-copy h1,.page-intro h1{font-size:clamp(2rem,8.4vw,3rem)}.button{gap:16px}.member-selector{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:344px){header .brand>span{display:none}}
+
+[dir=rtl] bdi{unicode-bidi:isolate;letter-spacing:normal}
+html[dir=rtl] main :is(h1,h2,h3,p,label,select,textarea,input){text-align:right}
+html[dir=rtl] input[type=email]{text-align:left}
+html[dir=rtl] .brand span{letter-spacing:.1em}
+html[dir=rtl] .brand span span{letter-spacing:.24em}
+html[dir=rtl] .map-caption{direction:rtl}
+html[dir=rtl] .page-intro .button span{transform:scaleX(-1)}
+html[dir=rtl] .nav-contact span{margin-left:0;margin-right:18px}
+html[dir=rtl] .funding-number strong{text-align:right}
+html[dir=rtl] .map .pin:hover:after{direction:rtl}
+html[dir=rtl] #rotate-members{direction:rtl}
+header .brand,nav a,#language{flex-shrink:0}
+@media(min-width:1161px) and (max-width:1320px){header{gap:10px;padding-inline:2.5%}header nav{gap:15px}header .nav-contact{padding-inline:12px}}
+@media(max-width:610px){.map .pin:hover:after{max-width:94px;white-space:normal;font-size:12px}.rotation-controls{gap:5px}}
+html[dir=rtl] .footer-bottom span:is(:first-child,:last-child){direction:ltr;unicode-bidi:isolate}

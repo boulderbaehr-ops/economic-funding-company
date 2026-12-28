@@ -34,8 +34,8 @@ header nav a{white-space:nowrap}
 [dir=rtl] #member-title{text-align:right}
 [dir=rtl] input[type=email]{direction:ltr}
 
-@media(max-width:1160px){header{height:88px;padding:0 4%}header .brand img{width:84px;height:72px}#language{margin-inline-start:auto}.menu-toggle{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--navy);font-size:15px;padding:8px}header nav{display:none;position:absolute;inset:88px 0 auto 0;padding:25px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}nav.open{display:flex}}
-@media(max-width:610px){header{gap:5px;padding:0 10px}header .brand{gap:0}header .brand img{width:66px}header .brand>span,header .brand>span>span{font-size:9px}.menu-toggle{font-size:0;gap:0;padding:6px}.menu-toggle span{font-size:20px}#language{font-size:13px;padding:8px 4px;max-width:100px}.rotation-controls button{padding:4px;min-width:32px}#rotate-members{max-width:46%}.hero-copy h1,.page-intro h1{font-size:clamp(2rem,8.4vw,3rem)}.button{gap:16px}.member-selector{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1160px){header{padding:0 4%}header .brand img{width:84px;height:72px}#language{margin-inline-start:auto}.menu-toggle{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--navy);font-size:15px;padding:8px}header nav{display:none;position:absolute;inset:100% 0 auto 0;padding:25px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}nav.open{display:flex}}
+@media(max-width:610px){header{gap:5px;padding:0 10px}header .brand{gap:0}header .brand img{width:66px}header .brand>span,header .brand>span>span{font-size:9px}.menu-toggle{font-size:0;gap:0;padding:6px}.menu-toggle span{font-size:20px}#language{font-size:13px;padding:8px 4px;max-width:100px}.rotation-controls button{padding:4px;min-width:32px}#rotate-members{max-width:46%}.page-intro h1{font-size:clamp(2rem,8.4vw,3rem)}.button{gap:16px}.member-selector{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:344px){header .brand>span{display:none}}
 
 [dir=rtl] bdi{unicode-bidi:isolate;letter-spacing:normal}
@@ -53,3 +53,22 @@ header .brand,nav a,#language{flex-shrink:0}
 @media(min-width:1161px) and (max-width:1320px){header{gap:10px;padding-inline:2.5%}header nav{gap:15px}header .nav-contact{padding-inline:12px}}
 @media(max-width:610px){.map .pin:hover:after{max-width:94px;white-space:normal;font-size:12px}.rotation-controls{gap:5px}}
 html[dir=rtl] .footer-bottom span:is(:first-child,:last-child){direction:ltr;unicode-bidi:isolate}
+
+/* Use the production hero type scale and keep words intact in either column. */
+.hero-copy h1, .contact-banner h2 {
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.contact-banner h2 { text-wrap: balance; }
+:lang(en).contact-banner h2 { white-space: pre-line; }
+@media (min-width:761px) and (max-width:1050px) {
+  html:not(:lang(en)) .hero-copy h1 { font-size: min(3rem, 4.6vw); }
+}
+@media (max-width:760px) {
+  html:not(:lang(en)) .hero-copy h1 { font-size: min(3.5rem, 8.4vw); }
+  .contact-banner h2 { font-size: min(2rem, 8.2vw); }
+}
+@media (max-width:355px) {
+  html:lang(en) .hero-copy h1 { font-size: 10.4vw; }
+}

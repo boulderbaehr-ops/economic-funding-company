@@ -54,6 +54,8 @@ function renderLanguage() {
   picker.setAttribute('aria-label',text(131));
   for (const {node,original,key} of labels) {
     let value = translations[language][key];
+    // Restore the English banner break without splitting the shared translation key.
+    if (language === 'en' && key === 'EFC-077') value = value.replace(' community', '\ncommunity');
     if (rtl && /[א-ת]/.test(value)) {
       value = value.replace(/Economic Funding Company™?|\bEFC\b|\d+%?/g, '\u2066$&\u2069');
     }
